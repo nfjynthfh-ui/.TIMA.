@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#1769e8">
+  <meta name="description" content="TIMA؛ فضای ساده و حرفه‌ای برای جلسه‌ها و کلاس‌های آنلاین">
+  <title>TIMA | جلسه‌های آنلاین</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="TIMA">
+        <span class="brand-mark">✦</span><span>TIMA</span>
+      </a>
+      <div class="workspace-label">فضای کاری شخصی</div>
+      <nav class="nav">
+        <button class="nav-link active" data-view="home"><span>⌂</span> پیشخوان</button>
+        <button class="nav-link" data-view="meetings"><span>▣</span> جلسه‌های من</button>
+        <button class="nav-link" data-view="calendar"><span>▦</span> برنامه جلسات</button>
+        <button class="nav-link" data-view="settings"><span>⚙</span> تنظیمات</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="help-card"><div class="help-icon">?</div><b>به کمک نیاز داری؟</b><p>راهنمای شروع کار با تیما</p><a href="#how">مشاهده راهنما ←</a></div>
+        <div class="profile"><div class="avatar">م</div><div><b>کاربر تیما</b><small>حساب شخصی</small></div><button class="dots" aria-label="گزینه‌ها">•••</button></div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <button class="mobile-menu" id="mobileMenu" aria-label="باز کردن منو">☰</button>
+        <div class="breadcrumb">فضای کاری <span>/</span> <b id="pageName">پیشخوان</b></div>
+        <div class="top-actions"><span class="secure"><i></i> فضای امن جلسه</span><button class="icon-btn" aria-label="اعلان‌ها">♧</button></div>
+      </header>
+
+      <section class="content" id="homeView">
+        <div class="welcome-row">
+          <div><div class="eyebrow">پنج‌شنبه، خوش اومدی 👋</div><h1>جلسه‌هات رو ساده‌تر برگزار کن.</h1><p class="muted">از همین‌جا جلسه جدید بساز یا با کد دعوت وارد جلسه شو.</p></div>
+          <div class="welcome-art"><span class="art-orbit orbit-one"></span><span class="art-orbit orbit-two"></span><span class="art-star">✦</span><span class="art-dot"></span></div>
+        </div>
+
+        <div class="action-grid">
+          <article class="action-card primary-card"><div class="card-icon white-icon">＋</div><div><h3>جلسه جدید</h3><p>یک اتاق جلسه بساز و دوستانت رو دعوت کن.</p></div><button class="btn btn-white" id="createMeeting">ساخت جلسه جدید <span>←</span></button></article>
+          <article class="action-card join-card"><div class="card-icon blue-icon">↗</div><div><h3>پیوستن به جلسه</h3><p>کد یا لینک دعوت رو وارد کن و به جلسه بپیوند.</p></div><div class="join-form"><input id="joinCode" placeholder="کد یا لینک جلسه" aria-label="کد یا لینک جلسه"><button class="btn btn-blue" id="joinMeeting">ورود</button></div></article>
+        </div>
+
+        <div class="section-heading"><div><h2>دسترسی سریع</h2><p>ابزارهایی که برای جلسه نیاز داری</p></div></div>
+        <div class="tools-grid">
+          <button class="tool-card" data-tool="schedule"><span class="tool-icon lavender">▦</span><b>برنامه‌ریزی جلسه</b><small>برای بعداً زمان تعیین کن</small><span class="tool-arrow">←</span></button>
+          <button class="tool-card" data-tool="share"><span class="tool-icon mint">♧</span><b>دعوت از دوستان</b><small>لینک جلسه رو به اشتراک بذار</small><span class="tool-arrow">←</span></button>
+          <button class="tool-card" data-tool="guide"><span class="tool-icon peach">✧</span><b>راهنمای تیما</b><small>با امکانات تیما آشنا شو</small><span class="tool-arrow">←</span></button>
+        </div>
+
+        <div class="section-heading meetings-heading"><div><h2>جلسه‌های اخیر</h2><p>جلسه‌هایی که اخیراً ایجاد کردی</p></div><button class="text-btn" data-view="meetings">مشاهده همه ←</button></div>
+        <div class="empty-state" id="emptyMeetings"><div class="empty-illustration">▣</div><b>هنوز جلسه‌ای نداری</b><p>اولین جلسه‌ات رو بساز تا اینجا نمایش داده بشه.</p></div>
+        <div class="meeting-list" id="meetingList"></div>
+        <div class="footnote" id="how">TIMA · ارتباط ساده، تجربه‌ای بهتر <span>نسخه آزمایشی رابط کاربری</span></div>
+      </section>
+
+      <section class="content hidden" id="meetingsView"><div class="page-title"><div><div class="eyebrow">مدیریت فضای کاری</div><h1>جلسه‌های من</h1><p class="muted">جلسه‌های ساخته‌شده در این مرورگر</p></div><button class="btn btn-blue" id="createMeeting2">＋ جلسه جدید</button></div><div class="meeting-list full-list" id="allMeetingList"></div><div class="empty-state" id="allEmpty"><div class="empty-illustration">▣</div><b>جلسه‌ای ثبت نشده</b><p>با ساخت یک جلسه جدید، اینجا نمایش داده می‌شود.</p></div></section>
+
+      <section class="content hidden" id="calendarView"><div class="page-title"><div><div class="eyebrow">برنامه‌ریزی</div><h1>برنامه جلسات</h1><p class="muted">جلسه‌های آینده‌ات رو مدیریت کن.</p></div></div><div class="placeholder-panel"><div class="empty-illustration">▦</div><h3>تقویم جلسات به‌زودی</h3><p>در نسخه بعدی می‌تونی جلسه‌هات رو زمان‌بندی کنی و یادآور بگیری.</p></div></section>
+
+      <section class="content hidden" id="settingsView"><div class="page-title"><div><div class="eyebrow">شخصی‌سازی</div><h1>تنظیمات</h1><p class="muted">تنظیمات اولیه فضای کاری تیما</p></div></div><div class="settings-panel"><div class="setting-row"><div><b>نام نمایشی</b><small>نامی که در جلسه‌ها نمایش داده می‌شود</small></div><input id="displayName" value="کاربر تیما" maxlength="32"></div><div class="setting-row"><div><b>نمایش اعلان‌ها</b><small>اعلان‌های داخل برنامه</small></div><label class="switch"><input type="checkbox" checked id="notifications"><span></span></label></div><div class="setting-row"><div><b>تم رابط کاربری</b><small>ظاهر روشن و ساده تیما</small></div><span class="theme-label">روشن ☀</span></div><button class="btn btn-blue" id="saveSettings">ذخیره تنظیمات</button></div></section>
+    </main>
+  </div>
+
+  <div class="modal-backdrop hidden" id="modalBackdrop">
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button class="modal-close" id="modalClose" aria-label="بستن">×</button>
+      <div class="modal-symbol">✦</div><h2 id="modalTitle">جلسه جدید</h2><p id="modalDescription">برای جلسه‌ات یک نام انتخاب کن.</p>
+      <label class="field-label" for="meetingName">نام جلسه</label><input class="modal-input" id="meetingName" maxlength="60" placeholder="مثلاً کلاس ریاضی">
+      <div class="modal-actions"><button class="btn btn-blue" id="confirmCreate">ساخت اتاق جلسه</button><button class="btn btn-ghost" id="cancelCreate">انصراف</button></div>
+      <div class="notice">این نسخه پیش‌نمایش رابط کاربری است؛ اتاق ساخته‌شده هنوز تماس زنده ندارد.</div>
+    </div>
+  </div>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
