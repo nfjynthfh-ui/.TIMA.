@@ -20,7 +20,8 @@
       <div class="workspace-label">فضای کاری شخصی</div>
       <nav class="nav">
         <button class="nav-link active" data-view="home"><span>⌂</span> پیشخوان</button>
-        <button class="nav-link" data-view="meetings"><span>▣</span> جلسه‌های من</button>
+        <button class="nav-link" data-view="meetings"><span>▣</span> کلاس‌های من</button>
+        <button class="nav-link" data-view="users"><span>♙</span> کاربران و مهمان‌ها</button>
         <button class="nav-link" data-view="calendar"><span>▦</span> برنامه جلسات</button>
         <button class="nav-link" data-view="settings"><span>⚙</span> تنظیمات</button>
       </nav>
@@ -63,6 +64,10 @@
 
       <section class="content hidden" id="meetingsView"><div class="page-title"><div><div class="eyebrow">مدیریت فضای کاری</div><h1>جلسه‌های من</h1><p class="muted">جلسه‌های ساخته‌شده در این مرورگر</p></div><button class="btn btn-blue" id="createMeeting2">＋ جلسه جدید</button></div><div class="meeting-list full-list" id="allMeetingList"></div><div class="empty-state" id="allEmpty"><div class="empty-illustration">▣</div><b>جلسه‌ای ثبت نشده</b><p>با ساخت یک جلسه جدید، اینجا نمایش داده می‌شود.</p></div></section>
 
+      <section class="content hidden" id="usersView"><div class="page-title"><div><div class="eyebrow">حساب‌های ثبت‌شده</div><h1>کاربران و مهمان‌ها</h1><p class="muted">مدیر کلاس می‌تواند حساب‌ها را برای حضور در کلاس دعوت کند.</p></div></div><div class="user-list" id="userList"></div></section>
+
+      <section class="content hidden" id="classroomView"><div class="page-title"><div><div class="eyebrow">اتاق کلاس TIMA</div><h1 id="classTitle">کلاس آنلاین</h1><p class="muted">لینک اختصاصی کلاس را برای مهمان‌ها بفرست.</p></div><span class="live-pill">● کلاس فعال</span></div><div class="class-link-panel"><div><b>لینک ورود به کلاس</b><small id="classLinkText">لینک کلاس</small></div><button class="btn btn-blue" id="copyClassLink">کپی لینک</button></div><div class="class-layout"><div class="class-main-panel"><div class="class-stage"><div class="stage-avatar">✦</div><b>فضای گفت‌وگوی تصویری کلاس</b><small>اتصال زنده پس از راه‌اندازی سرور فعال می‌شود.</small></div><div class="class-controls"><button class="control-btn" id="managerMic">🎙 میکروفون مدیر: خاموش</button><button class="control-btn" id="managerCamera">📷 تصویر مدیر: خاموش</button><button class="control-btn end-control" id="endClass">پایان کلاس</button></div><h3>شرکت‌کنندگان کلاس</h3><div id="classParticipants" class="participant-list"></div></div><aside class="manager-panel"><h3>درخواست‌های دست بلند کرده</h3><p class="muted">درخواست مهمان‌ها برای صحبت‌کردن</p><div id="raisedHands"></div><hr><h3>دعوت مهمان از فهرست کاربران</h3><div id="inviteUsers"></div></aside></div></section>
+
       <section class="content hidden" id="calendarView"><div class="page-title"><div><div class="eyebrow">برنامه‌ریزی</div><h1>برنامه جلسات</h1><p class="muted">جلسه‌های آینده‌ات رو مدیریت کن.</p></div></div><div class="placeholder-panel"><div class="empty-illustration">▦</div><h3>تقویم جلسات به‌زودی</h3><p>در نسخه بعدی می‌تونی جلسه‌هات رو زمان‌بندی کنی و یادآور بگیری.</p></div></section>
 
       <section class="content hidden" id="settingsView"><div class="page-title"><div><div class="eyebrow">شخصی‌سازی</div><h1>تنظیمات</h1><p class="muted">تنظیمات اولیه فضای کاری تیما</p></div></div><div class="settings-panel"><div class="setting-row"><div><b>نام نمایشی</b><small>نامی که در جلسه‌ها نمایش داده می‌شود</small></div><input id="displayName" value="کاربر تیما" maxlength="32"></div><div class="setting-row"><div><b>نمایش اعلان‌ها</b><small>اعلان‌های داخل برنامه</small></div><label class="switch"><input type="checkbox" checked id="notifications"><span></span></label></div><div class="setting-row"><div><b>تم رابط کاربری</b><small>ظاهر روشن و ساده تیما</small></div><span class="theme-label">روشن ☀</span></div><button class="btn btn-blue" id="saveSettings">ذخیره تنظیمات</button></div></section>
@@ -75,7 +80,7 @@
       <div class="modal-symbol">✦</div><h2 id="modalTitle">جلسه جدید</h2><p id="modalDescription">برای جلسه‌ات یک نام انتخاب کن.</p>
       <label class="field-label" for="meetingName">نام جلسه</label><input class="modal-input" id="meetingName" maxlength="60" placeholder="مثلاً کلاس ریاضی">
       <div class="modal-actions"><button class="btn btn-blue" id="confirmCreate">ساخت اتاق جلسه</button><button class="btn btn-ghost" id="cancelCreate">انصراف</button></div>
-      <div class="notice">این نسخه پیش‌نمایش رابط کاربری است؛ اتاق ساخته‌شده هنوز تماس زنده ندارد.</div>
+      <div class="notice">در این مرحله لینک و کنترل‌های کلاس به‌صورت آزمایشی کار می‌کنند؛ تماس زنده در مرحله سرور اضافه می‌شود.</div>
     </div>
   </div>
   <div class="toast" id="toast" role="status"></div>
