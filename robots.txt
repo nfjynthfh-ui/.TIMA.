@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://nfjynthfh-ui.github.io/.TIMA./sitemap.xml
