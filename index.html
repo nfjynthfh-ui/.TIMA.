@@ -89,6 +89,30 @@
 
       <section class="content hidden" id="classroomView"><div class="page-title"><div><div class="eyebrow">اتاق کلاس TIMA</div><h1 id="classTitle">کلاس آنلاین</h1><p class="muted">لینک اختصاصی کلاس را برای مهمان‌ها بفرست.</p></div><span class="live-pill">● کلاس فعال</span></div><div class="class-link-panel"><div><b>لینک ورود به کلاس</b><small id="classLinkText">لینک کلاس</small></div><button class="btn btn-blue" id="copyClassLink">کپی لینک</button></div><div class="class-layout"><div class="class-main-panel"><div class="class-stage"><div class="stage-avatar">✦</div><b>فضای گفت‌وگوی تصویری کلاس</b><small>اتصال زنده پس از راه‌اندازی سرور فعال می‌شود.</small></div><div class="class-controls"><button class="control-btn" id="demoRaiseHand">✋ شبیه‌سازی دست بلند کردن مهمان</button><button class="control-btn" id="managerMic">🎙 میکروفون مدیر: خاموش</button><button class="control-btn" id="managerCamera">📷 تصویر مدیر: خاموش</button><button class="control-btn end-control" id="endClass">پایان کلاس</button></div><h3>شرکت‌کنندگان کلاس</h3><div id="classParticipants" class="participant-list"></div></div><aside class="manager-panel"><h3>درخواست‌های دست بلند کرده</h3><p class="muted">درخواست مهمان‌ها برای صحبت‌کردن</p><div id="raisedHands"></div><hr><h3>دعوت مهمان از فهرست کاربران</h3><div id="inviteUsers"></div></aside></div></section>
 
+      <section class="content hidden" id="joinView">
+        <div class="join-screen">
+          <div class="join-brand"><span class="brand-mark">✦</span><b>TIMA</b></div>
+          <div class="eyebrow">ورود به کلاس آنلاین</div>
+          <h1 id="joinClassName">کلاس تیما</h1>
+          <p class="muted">برای ورود، نام نمایشی‌ات را بنویس و نوع ورود را انتخاب کن.</p>
+          <label class="field-label" for="entryName">نام شما</label>
+          <input class="modal-input" id="entryName" maxlength="32" placeholder="مثلاً ماهان">
+          <input id="joinRoomCode" type="hidden">
+          <div class="entry-options">
+            <button class="entry-option guest-option" id="enterAsGuest"><span>♙</span><b>ورود به‌عنوان مهمان</b><small>شرکت‌کننده کلاس</small></button>
+            <button class="entry-option manager-option" id="enterAsManager"><span>⚙</span><b>ورود به‌عنوان مدیر</b><small>مدیریت کلاس و شرکت‌کنندگان</small></button>
+          </div>
+          <p class="entry-note">ورود مدیر در این نسخه آزمایشی رمز یا احراز هویت ندارد؛ برای استفاده عمومی باید حساب مدیر و سرور امن اضافه شود.</p>
+        </div>
+      </section>
+      <section class="content hidden" id="guestView">
+        <div class="guest-room">
+          <header class="guest-header"><div><div class="brand-mini">✦ TIMA</div><h1 id="guestClassTitle">کلاس آنلاین</h1><p id="guestNameLabel"></p></div><span class="live-pill">● اتاق کلاس</span></header>
+          <div class="guest-stage"><div class="guest-stage-symbol">✦</div><b>فضای کلاس آنلاین</b><p>تصویر و صدای زنده پس از راه‌اندازی سرور فعال می‌شود.</p></div>
+          <div class="guest-controls"><button class="control-btn" id="guestMic">🎙 میکروفون: خاموش</button><button class="control-btn" id="guestCamera">📷 دوربین: خاموش</button><button class="control-btn" id="guestHand">✋ درخواست صحبت</button><button class="control-btn end-control" id="guestLeave">خروج از کلاس</button></div>
+          <div class="guest-status" id="guestStatus">شما به‌عنوان مهمان وارد کلاس شده‌اید.</div>
+        </div>
+      </section>
       <section class="content hidden" id="calendarView"><div class="page-title"><div><div class="eyebrow">برنامه‌ریزی</div><h1>برنامه جلسات</h1><p class="muted">جلسه‌های آینده‌ات رو مدیریت کن.</p></div></div><div class="placeholder-panel"><div class="empty-illustration">▦</div><h3>تقویم جلسات به‌زودی</h3><p>در نسخه بعدی می‌تونی جلسه‌هات رو زمان‌بندی کنی و یادآور بگیری.</p></div></section>
 
       <section class="content hidden" id="settingsView"><div class="page-title"><div><div class="eyebrow">شخصی‌سازی</div><h1>تنظیمات</h1><p class="muted">تنظیمات اولیه فضای کاری تیما</p></div></div><div class="settings-panel"><div class="setting-row"><div><b>نام نمایشی</b><small>نامی که در جلسه‌ها نمایش داده می‌شود</small></div><input id="displayName" value="کاربر تیما" maxlength="32"></div><div class="setting-row"><div><b>نمایش اعلان‌ها</b><small>اعلان‌های داخل برنامه</small></div><label class="switch"><input type="checkbox" checked id="notifications"><span></span></label></div><div class="setting-row"><div><b>تم رابط کاربری</b><small>ظاهر روشن و ساده تیما</small></div><span class="theme-label">روشن ☀</span></div><button class="btn btn-blue" id="saveSettings">ذخیره تنظیمات</button></div></section>
