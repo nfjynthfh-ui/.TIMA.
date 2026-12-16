@@ -33,5 +33,49 @@ $("managerCamera").onclick=()=>{managerCamera=!managerCamera;$("managerCamera").
 document.querySelectorAll("[data-tool]").forEach(b=>b.onclick=()=>{if(b.dataset.tool==="schedule")showView("calendar");else if(b.dataset.tool==="share"){const m=meetings.at(-1);if(!m){toast("اول یک کلاس بساز.");return}navigator.clipboard?.writeText(roomLink(m.code)).then(()=>toast("لینک دعوت کپی شد.")).catch(()=>toast(roomLink(m.code)))}else toast("راهنمای تیما به‌زودی اضافه می‌شود.")});
 $("saveSettings").onclick=()=>{const n=$("displayName").value.trim()||"کاربر تیما";localStorage.setItem("tima-display-name",n);toast("تنظیمات ذخیره شد.")};
 const saved=localStorage.getItem("tima-display-name");if(saved)$("displayName").value=saved;
-const param=new URLSearchParams(location.search).get("room");if(param){$("joinCode").value=param;const m=meetings.find(x=>x.code===param);if(m)openRoom(param);else toast("لینک کلاس دریافت شد؛ ورود مهمان پس از اتصال سرور فعال می‌شود.")}
+function showJoinScreen(code){
+  currentRoom=meetings.find(m=>m.code===code)||{name:"کلاس تیما",code};
+  $("joinClassName").textContent=currentRoom.name;
+  $("joinRoomCode").value=code;
+  $("entryName").value=localStorage.getItem("tima-display-name")||"";
+  showView("join");
+}
+function enterRoomAsGuest(){
+  const name=$("entryName").value.trim();
+  if(!name){toast("لطفاً نام نمایشی‌ات را بنویس.");$("entryName").focus();return}
+  const code=$("joinRoomCode").value.trim();
+  currentRoom=meetings.find(m=>m.code===code)||{name:$("joinClassName").textContent,code};
+  localStorage.setItem("tima-display-name",name);
+  $("guestClassTitle").textContent=currentRoom.name;
+  $("guestNameLabel").textContent=name;
+  $("guestMic").textContent="🎙 میکروفون: خاموش";
+  $("guestCamera").textContent="📷 دوربین: خاموش";
+  $("guestHand").textContent="✋ درخواست صحبت";
+  $("guestStatus").textContent="شما به‌عنوان مهمان وارد نمای آزمایشی کلاس شده‌اید.";
+  showView("guest");
+}
+function enterRoomAsManager(){
+  const name=$("entryName").value.trim();
+  if(!name){toast("نام مدیر را وارد کن.");$("entryName").focus();return}
+  const code=$("joinRoomCode").value.trim();
+  let m=meetings.find(x=>x.code===code);
+  if(!m){m={name:$("joinClassName").textContent||"کلاس تیما",code,active:true,date:""};meetings.push(m);save()}
+  currentRoom=m;
+  participants=[{id:"manager",name,mic:false,camera:false}];
+  raised=[];
+  $("classTitle").textContent=m.name;
+  $("classLinkText").textContent=roomLink(code);
+  renderRoom();
+  showView("classroom");
+  toast("پنل مدیر باز شد.");
+}
+$("enterAsGuest").onclick=enterRoomAsGuest;
+$("enterAsManager").onclick=enterRoomAsManager;
+$("guestMic").onclick=()=>{guestMicOn=!guestMicOn;$("guestMic").textContent="🎙 میکروفون: "+(guestMicOn?"روشن":"خاموش")};
+$("guestCamera").onclick=()=>{guestCameraOn=!guestCameraOn;$("guestCamera").textContent="📷 دوربین: "+(guestCameraOn?"روشن":"خاموش")};
+$("guestHand").onclick=()=>{guestHandOn=!guestHandOn;$("guestHand").textContent=guestHandOn?"✋ لغو درخواست صحبت":"✋ درخواست صحبت";$("guestStatus").textContent=guestHandOn?"درخواست صحبت ثبت شد؛ منتظر اجازه مدیر بمان.":"درخواست صحبت لغو شد."};
+$("guestLeave").onclick=()=>{guestMicOn=false;guestCameraOn=false;showView("home")};
+let guestMicOn=false,guestCameraOn=false,guestHandOn=false;
+const param=new URLSearchParams(location.search).get("room");
+if(param){$("joinCode").value=param;showJoinScreen(param)}
 renderMeetings();renderUsers();
